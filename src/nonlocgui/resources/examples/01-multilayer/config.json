@@ -1,0 +1,73 @@
+{
+  "task": {
+    "dimension": 1,
+    "problem": "thermal",
+    "analysis_type": "stationary"
+  },
+  "mesh": {
+    "element_order": 1,
+    "quadrature_order": 2
+  },
+  "materials": [
+    {
+      "length": 0.060,
+      "elements_count": 120,
+      "$db_ref": "Steel",
+      "physical": {
+        "conductivity": 50.0,
+        "capacity": 500.0,
+        "density": 7800.0
+      },
+      "model": {
+        "local_weight": 0.70,
+        "nonlocal_radius": 0.012,
+        "influence": "polynomial"
+      }
+    },
+    {
+      "length": 0.045,
+      "elements_count": 90,
+      "$db_ref": "Aluminum",
+      "physical": {
+        "conductivity": 237.0,
+        "capacity": 900.0,
+        "density": 2700.0
+      },
+      "model": {
+        "local_weight": 0.50,
+        "nonlocal_radius": 0.0075,
+        "influence": "polynomial"
+      }
+    },
+    {
+      "length": 0.025,
+      "elements_count": 50,
+      "$db_ref": "Copper",
+      "physical": {
+        "conductivity": 401.0,
+        "capacity": 385.0,
+        "density": 8960.0
+      },
+      "model": {
+        "local_weight": 0.85,
+        "nonlocal_radius": 0.005,
+        "influence": "polynomial"
+      }
+    }
+  ],
+  "boundaries": {
+    "left": {
+      "kind": "temperature",
+      "temperature": 373.15
+    },
+    "right": {
+      "kind": "temperature",
+      "temperature": 293.15
+    }
+  },
+  "save": {
+    "folder": "results",
+    "csv": "solution",
+    "precision": 12
+  }
+}

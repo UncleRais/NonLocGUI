@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="416" viewBox="0 0 760 416">
+  <title>Стационарная теплопроводность в двухслойной теплозащите</title>
+  <desc>Сверху на графит поступает тепловой поток, а поверхность излучает тепло. Под графитом находится слой ТЗМК-10. Нижняя поверхность поддерживается при 293,15 К. Торцы теплоизолированы.</desc>
+  <rect x="1" y="1" width="758" height="414" rx="14" fill="#f8fafc" stroke="#d2dde8" stroke-width="2"/>
+  <g font-family="sans-serif" text-anchor="middle" fill="#172b41">
+    <text x="380" y="35" font-size="22" font-weight="bold">Двухслойная теплозащита</text>
+    <text x="264" y="74" font-size="16" fill="#a13d14">Падающий поток q(x)</text>
+    <text x="535" y="74" font-size="16" fill="#64378a">Излучение εσT⁴</text>
+  </g>
+  <g fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path stroke="#bd4c1e" d="M200 108v30m-6-8 6 8 6-8 M265 88v50m-6-8 6 8 6-8 M330 108v30m-6-8 6 8 6-8"/>
+    <path stroke="#76509b" d="M475 138v-42m-6 8 6-8 6 8 M535 138v-42m-6 8 6-8 6 8 M595 138v-42m-6 8 6-8 6 8"/>
+  </g>
+  <rect x="105" y="149" width="550" height="63" fill="#2d485e" stroke="#253b4e" stroke-width="2"/>
+  <rect x="105" y="212" width="550" height="106" fill="#eadbb7" stroke="#75674f" stroke-width="2"/>
+  <path d="M105 318H655" stroke="#2b6d9b" stroke-width="4"/>
+  <g font-family="sans-serif" text-anchor="middle" fill="#172b41">
+    <text x="380" y="176" font-size="19" font-weight="bold" fill="#ffffff">Пиролитический графит · 0,3 мм</text>
+    <text x="380" y="198" font-size="15" fill="#edf4fa">kₓ = 300 · kᵧ = 3,5 Вт/(м·К)</text>
+    <text x="380" y="260" font-size="19" font-weight="bold">ТЗМК-10 · 10 мм</text>
+    <text x="380" y="285" font-size="15">k = 0,05 Вт/(м·К)</text>
+    <text x="72" y="267" font-size="15">q = 0</text>
+    <text x="688" y="267" font-size="15">q = 0</text>
+    <text x="380" y="345" font-size="17" fill="#215a83">T = 293,15 К</text>
+    <text x="380" y="373" font-size="15">120 мм</text>
+    <text x="380" y="399" font-size="13" fill="#526478">Толщины показаны условно</text>
+  </g>
+  <g fill="none" stroke="#526478" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M104 360v16m0-8h225m102 0h225m0-8v16"/>
+    <path d="M51 185v-25m-4 5 4-5 4 5m-4 20h28m-5-4 5 4-5 4"/>
+  </g>
+  <g fill="#526478" font-family="sans-serif" font-size="14">
+    <text x="46" y="154">y</text>
+    <text x="83" y="190">x</text>
+  </g>
+</svg>

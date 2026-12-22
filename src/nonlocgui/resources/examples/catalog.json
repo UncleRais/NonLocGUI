@@ -1,0 +1,38 @@
+[
+    {
+        "folder": "01-multilayer",
+        "title": ["1D Многослойное покрытие", "1D Multilayer coating"],
+        "description": [
+            "Стационарная теплопроводность вдоль трёх слоёв. Левый конец удерживается при 373,15 К, правый при 293,15 К. Слои имеют разные веса локального вклада p₁ и радиусы нелокального влияния r. В результатах можно посмотреть температуру и тепловой поток.",
+            "Steady heat conduction along three layers. The left end is held at 373.15 K and the right end at 293.15 K. The layers use different local weights p₁ and nonlocal influence radii r. Inspect temperature and heat flux in Results."
+        ],
+        "materials": [
+            ["Сталь · 60 мм · k = 50 Вт/(м·К) · p₁ = 0,70 · r = 12 мм", "Steel · 60 mm · k = 50 W/(m·K) · p₁ = 0.70 · r = 12 mm"],
+            ["Алюминий · 45 мм · k = 237 Вт/(м·К) · p₁ = 0,50 · r = 7,5 мм", "Aluminum · 45 mm · k = 237 W/(m·K) · p₁ = 0.50 · r = 7.5 mm"],
+            ["Медь · 25 мм · k = 401 Вт/(м·К) · p₁ = 0,85 · r = 5 мм", "Copper · 25 mm · k = 401 W/(m·K) · p₁ = 0.85 · r = 5 mm"]
+        ]
+    },
+    {
+        "folder": "02-t-thermoelastic",
+        "title": ["2D Термоупругая задача в Т-образной области", "2D Thermoelasticity in a T-shaped domain"],
+        "description": [
+            "Т-образная деталь закреплена у основания. Верхняя грань на 120 К теплее опорной температуры, основание удерживается при ней, остальные грани охлаждаются конвекцией. Солвер сначала вычисляет нагрев, затем тепловое расширение. Поле температуры здесь показывает приращение ΔT относительно ненапряжённого состояния.",
+            "A T-shaped part is clamped at its base. The top edge is 120 K above the reference temperature, the base is held at that reference, and the other edges cool by convection. The solver computes the thermal field and then thermal expansion. Temperature here is the increment ΔT from the stress-free state."
+        ],
+        "materials": [
+            ["Сталь · k = 50 Вт/(м·К) · E = 200 ГПа · ν = 0,30 · α = 12·10⁻⁶ К⁻¹", "Steel · k = 50 W/(m·K) · E = 200 GPa · ν = 0.30 · α = 12·10⁻⁶ K⁻¹"]
+        ]
+    },
+    {
+        "folder": "03-thermal-protection",
+        "title": ["2D Теплозащитное покрытие", "2D Thermal protection coating"],
+        "description": [
+            "Стационарный нагрев двуслойной пластины. На наружную поверхность падает тепловой поток с максимумом 4,5 кВт/м² в центре. Поверхность излучает с ε = 0,8, поэтому задача нелинейная. Нижняя грань удерживается при 293,15 К, боковые теплоизолированы.",
+            "Steady heating of a two-layer plate. The incident heat flux peaks at 4.5 kW/m² at the center. The surface emits radiation with ε = 0.8, making the problem nonlinear. The bottom edge is held at 293.15 K and the sides are insulated."
+        ],
+        "materials": [
+            ["Пирографит · 0,3 мм · kₓ = 300, kᵧ = 3,5 Вт/(м·К) · отношение ≈ 86", "Pyrolytic graphite · 0.3 mm · kₓ = 300, kᵧ = 3.5 W/(m·K) · ratio ≈ 86"],
+            ["ТЗМК-10 · 10 мм · k = 0,05 Вт/(м·К) · изотропный слой", "TZMK-10 · 10 mm · k = 0.05 W/(m·K) · isotropic layer"]
+        ]
+    }
+]

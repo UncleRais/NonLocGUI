@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <title>NonLoc</title>
+  <rect x="3" y="3" width="122" height="122" rx="24" fill="#132335" stroke="#35526b" stroke-width="4"/>
+  <path d="M64 17 96 34 96 59 64 76 32 59 32 34Z" fill="#1b3d4b" stroke="#63dbcb" stroke-width="3.5"/>
+  <path d="M64 17V46L32 59M96 34 64 46 96 59M32 34l32 12v30" fill="none" stroke="#63dbcb" stroke-width="2.5"/>
+  <circle cx="64" cy="46" r="5" fill="#defaf5"/>
+  <path d="M20 109V88l12 21V88 M46 95a6 6 0 0 0-6 6v2a6 6 0 0 0 12 0v-2a6 6 0 0 0-6-6Z M59 109V95m0 5c0-6 11-7 11 0v9 M78 88v21h10 M98 95a6 6 0 0 0-6 6v2a6 6 0 0 0 12 0v-2a6 6 0 0 0-6-6Z M117 97c-8-6-13 4-9 10 2 3 6 3 9 1" fill="none" stroke="#f2f7ff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" transform="translate(-5 0)"/>
+</svg>

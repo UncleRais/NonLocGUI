@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nonlocgui"
+dynamic = ["version"]
+description = "Desktop workbench and Python tools for an external NonLocFEM solver"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE", "THIRD_PARTY.md"]
+requires-python = ">=3.12"
+dependencies = [
+    "PySide6-Essentials==6.12.0",
+    "PySide6-WebEngine==6.12.0.140",
+    "gmsh==4.15.2",
+    "latex2mathml==3.81.1",
+    "markdown-it-py==4.2.0",
+    "mdit-py-plugins==0.6.1",
+    "Pygments==2.21.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=9", "build>=1.2"]
+portable = ["pyinstaller==6.22.3"]
+
+[project.gui-scripts]
+nonlocgui = "nonlocgui.cli:main"
+
+[tool.setuptools]
+include-package-data = false
+
+[tool.setuptools.dynamic]
+version = {attr = "nonlocgui.__version__"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+namespaces = false
+
+[tool.setuptools.package-data]
+nonlocgui = [
+    "resources/**/*.json", "resources/**/*.md", "resources/**/*.su2",
+    "resources/**/*.ico", "resources/**/*.svg", "resources/**/*.ttf", "resources/**/*.txt",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["solver: integration with the executable specified by NONLOCFEM_SOLVER"]

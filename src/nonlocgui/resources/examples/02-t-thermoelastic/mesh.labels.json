@@ -1,0 +1,6 @@
+{
+    "steel": "Steel",
+    "heated_top": "ΔT = 120 K",
+    "fixed_base": "ΔT = 0 K · u = 0",
+    "ambient_sides": "h = 12 W/(m²·K)"
+}

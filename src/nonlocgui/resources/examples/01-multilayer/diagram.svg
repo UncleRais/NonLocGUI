@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="326" viewBox="0 0 920 326">
+  <title>1D · Steel / Aluminum / Copper</title>
+  <defs>
+    <marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0 L9 4.5 L0 9 Z" fill="#304e70"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="918" height="324" rx="16" fill="#f8fbfe" stroke="#cbd8e6"/>
+  <g font-family="Segoe UI, sans-serif" fill="#182e44" text-anchor="middle">
+    <text x="70" y="45" font-size="20" fill="#9a3e26">Tₗ = 373.15 K</text>
+    <text x="850" y="45" font-size="20" fill="#20558e">Tᵣ = 293.15 K</text>
+    <path d="M70 55 V91 M850 55 V91" stroke="#6b8197" stroke-width="2"/>
+    <path d="M330 68 H588" stroke="#304e70" stroke-width="2" marker-end="url(#arrow)"/>
+    <text x="460" y="57" font-size="18">q</text>
+    <g stroke="#586f85" stroke-width="1.5">
+      <rect x="70" y="91" width="360" height="124" fill="#dae6f2"/>
+      <rect x="430" y="91" width="270" height="124" fill="#d8eee9"/>
+      <rect x="700" y="91" width="150" height="124" fill="#f4dfd1"/>
+    </g>
+    <g font-size="23" font-weight="600">
+      <text x="250" y="125">Steel</text>
+      <text x="565" y="125">Aluminum</text>
+      <text x="775" y="125">Copper</text>
+    </g>
+    <g font-size="17">
+      <text x="250" y="152">k = 50 W/(m·K)</text>
+      <text x="565" y="152">k = 237 W/(m·K)</text>
+      <text x="775" y="152">k = 401 W/(m·K)</text>
+      <text x="250" y="182">p₁ = 0.70 · r = 12 mm</text>
+      <text x="565" y="182">p₁ = 0.50 · r = 7.5 mm</text>
+      <text x="775" y="177">p₁ = 0.85</text>
+      <text x="775" y="198">r = 5 mm</text>
+    </g>
+    <path d="M49 250 H874" stroke="#304e70" stroke-width="2" marker-end="url(#arrow)"/>
+    <path d="M70 243 V257 M430 243 V257 M700 243 V257 M850 243 V257" stroke="#304e70" stroke-width="2"/>
+    <g font-size="17">
+      <text x="70" y="280">0</text>
+      <text x="430" y="280">60</text>
+      <text x="700" y="280">105</text>
+      <text x="850" y="280">130</text>
+      <text x="867" y="306">x, mm</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,50 @@
+{
+    "task": {
+        "dimension": 2,
+        "problem": "thermomechanical",
+        "analysis_type": "stationary"
+    },
+    "mesh": {
+        "path": "mesh.su2"
+    },
+    "thermal_boundaries": {
+        "heated_top": {
+            "kind": "temperature",
+            "temperature": 120.0
+        },
+        "fixed_base": {
+            "kind": "temperature",
+            "temperature": 0.0
+        },
+        "ambient_sides": {
+            "kind": "convection",
+            "temperature": 0.0,
+            "heat_transfer": 12.0
+        }
+    },
+    "mechanical_boundaries": {
+        "fixed_base": [
+            { "displacement": 0.0 },
+            { "displacement": 0.0 }
+        ]
+    },
+    "materials": {
+        "steel": {
+            "$db_ref": "Steel",
+            "physical": {
+                "conductivity": 50.0,
+                "capacity": 500.0,
+                "density": 7800.0,
+                "young_modulus": 200000000000.0,
+                "poissons_ratio": 0.3,
+                "thermal_expansion": 0.000012
+            }
+        }
+    },
+    "save": {
+        "folder": "results",
+        "csv": "solution",
+        "vtk": "solution",
+        "precision": 10
+    }
+}

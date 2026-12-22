@@ -1,0 +1,48 @@
+{
+    "task": {
+        "dimension": 2,
+        "problem": "thermal",
+        "analysis_type": "stationary"
+    },
+    "save": {
+        "folder": "results",
+        "csv": "solution",
+        "vtk": "solution",
+        "precision": 12
+    },
+    "mesh": {
+        "path": "mesh.su2"
+    },
+    "auxiliary": {
+        "initial_distribution": 380.0,
+        "tolerance": 1e-8,
+        "max_iterations": 50
+    },
+    "materials": {
+        "Pyrolytic_graphite": {
+            "physical": {
+                "conductivity": [300.0, 3.5]
+            }
+        },
+        "TZMK_10": {
+            "physical": {
+                "conductivity": 0.05
+            }
+        }
+    },
+    "boundaries": {
+        "Hot_surface": {
+            "kind": "combined",
+            "flux": "x y : 1000 + 3500 * exp(-2500 * (x - 0.06) * (x - 0.06))",
+            "emissivity": 0.8
+        },
+        "Cold_surface": {
+            "kind": "temperature",
+            "temperature": 293.15
+        },
+        "Sides": {
+            "kind": "flux",
+            "flux": 0.0
+        }
+    }
+}

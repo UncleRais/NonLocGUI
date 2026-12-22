@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 465" role="img">
+  <title>Thermoelastic T-domain</title>
+  <desc>T-shaped steel section with a hot top, a clamped cold base and convection on the remaining boundary.</desc>
+  <rect x="0" y="0" width="620" height="465" rx="14" fill="#f6f9fc"/>
+  <path d="M125 75H485V135H365V375H245V135H125Z"
+        fill="#dceafb" stroke="#284e76" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M125 75H485" stroke="#b33346" stroke-width="6" stroke-linecap="round"/>
+  <path d="M245 375H365" stroke="#125d87" stroke-width="6" stroke-linecap="round"/>
+  <path d="M245 378l-9 9m24-9l-9 9m24-9l-9 9m24-9l-9 9m24-9l-9 9m24-9l-9 9m24-9l-9 9m24-9l-9 9m24-9l-9 9"
+        fill="none" stroke="#125d87" stroke-width="2"/>
+  <path d="M125 36V65M485 36V65M130 43H480M130 43l8-4m-8 4l8 4m342-4l-8-4m8 4l-8 4
+           M495 75H534m-159 60H534m-159 240H534M521 80V130m0-50l-4 8m4-8l4 8m-4 42l-4-8m4 8l4-8
+           M521 140V370m0-230l-4 8m4-8l4 8m-4 222l-4-8m4 8l4-8
+           M245 394V426m120-32v32m-115-9h110m-110 0l8-4m-8 4l8 4m102-4l-8-4m8 4l-8 4"
+        fill="none" stroke="#597088" stroke-width="1.5"/>
+  <path d="M237 246H158m0 0l9-5m-9 5l9 5M373 224h45m0 0l-9-5m9 5l-9 5"
+        fill="none" stroke="#24786f" stroke-width="2.5"/>
+  <path d="M89 386h35m-4-4l4 4l-4 4m-31-4v-33m-4 4l4-4l4 4"
+        fill="none" stroke="#587087" stroke-width="1.5"/>
+  <g font-family="sans-serif" font-size="15" fill="#284e76">
+    <text x="305" y="35" text-anchor="middle">120 mm</text>
+    <text x="537" y="110">20 mm</text>
+    <text x="537" y="260">80 mm</text>
+    <text x="305" y="446" text-anchor="middle">40 mm</text>
+    <text x="129" y="392">x</text>
+    <text x="84" y="347">y</text>
+    <text x="305" y="243" text-anchor="middle" font-size="23" font-weight="bold">Fe</text>
+    <text x="305" y="267" text-anchor="middle">E = 200 GPa</text>
+    <text x="305" y="291" text-anchor="middle">ν = 0.30</text>
+  </g>
+  <text x="305" y="65" text-anchor="middle" font-family="sans-serif" font-size="17" font-weight="bold"
+        fill="#a5283a">ΔT = 120 K</text>
+  <g font-family="sans-serif" font-size="16" fill="#1b6860">
+    <text x="30" y="235">h = 12 W/(m²·K)</text>
+    <text x="30" y="261">ΔT∞ = 0 K</text>
+  </g>
+  <g font-family="sans-serif" font-size="16" fill="#125d87">
+    <text x="397" y="403">ΔT = 0 K</text>
+    <text x="397" y="428">uₓ = uᵧ = 0</text>
+  </g>
+</svg>
