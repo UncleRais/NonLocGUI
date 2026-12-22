@@ -1,4 +1,4 @@
-include .gitattributes .gitignore run.sh linux_run.sh windows_run.bat
+include .gitattributes .gitignore linux_run.sh windows_run.bat
 recursive-include docs *.md
 recursive-include tools *.ps1 *.sh *.py
 recursive-include tests *.py *.su2

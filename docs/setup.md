@@ -62,7 +62,7 @@ Start NonLocGUI from the project folder.
 bash linux_run.sh
 ```
 
-A Git clone also supports `./linux_run.sh` and the original `./run.sh` command. If extracting a ZIP removed the executable permissions, run `chmod +x linux_run.sh run.sh` or allow execution in the file properties. In a file manager, choose **Run as a Program** if available.
+If you cloned the repository, you can also run `./linux_run.sh`. If extracting a ZIP removed the execute permission, run `chmod +x linux_run.sh` or allow execution in the file properties. In a file manager, choose **Run as a Program** if available.
 
 <a id="environment"></a>
 
