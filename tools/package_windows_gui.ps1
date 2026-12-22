@@ -72,7 +72,7 @@ foreach ($name in @("LICENSE", "THIRD_PARTY.md", "README.md", "windows_run.bat")
 }
 Copy-Item -LiteralPath (Join-Path $resources "GUI.md") -Destination $bundle
 $docs = (New-Item -ItemType Directory -Path (Join-Path $bundle "docs")).FullName
-foreach ($name in @("start.md", "solver.md", "release.md")) {
+foreach ($name in @("start.md", "setup.md", "troubleshooting.md", "solver.md", "development.md", "release.md")) {
     Copy-Item -LiteralPath (Join-Path $project "docs/$name") -Destination $docs
 }
 $licenses = (New-Item -ItemType Directory -Path (Join-Path $bundle "licenses")).FullName
