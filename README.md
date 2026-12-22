@@ -1,25 +1,27 @@
 # NonLocGUI
 
-Графический интерфейс для [NonLocFEM](https://github.com/VIXER13/nonlocal). В нём можно построить сетку, задать материалы и граничные условия и сравнить результаты при разных радиусах нелокального влияния.
+NonLocGUI is a desktop interface for [NonLocFEM](https://github.com/VIXER13/nonlocal). Build a mesh, assign materials and boundary conditions, and compare results across a range of nonlocal interaction radii.
 
-Поддерживаются теплопроводность и механика в 1D и 2D, а также стационарная термоупругость в 2D.
+It supports heat conduction and mechanics in 1D and 2D, plus steady-state thermoelasticity in 2D.
 
-## Как запустить
+## Quick start
 
-[Скачайте исходники](https://github.com/UncleRais/NonLocGUI/archive/refs/heads/main.zip) и распакуйте ZIP. При первом запуске понадобится интернет для установки библиотек.
+[Download the source ZIP](https://github.com/UncleRais/NonLocGUI/archive/refs/heads/main.zip) and extract it. The launcher needs internet access to install dependencies on the first run.
 
-| Система | Что сделать в папке проекта |
+| Platform | From the extracted folder |
 |---|---|
-| Windows | Установите [Python 3.12 x64](https://www.python.org/downloads/windows/) и дважды щёлкните `windows_run.bat`. |
-| Linux или WSLg | Установите [Python 3.12 с venv](docs/setup.md#linux) и выполните `bash linux_run.sh`. |
+| Windows | Install [Python 3.12 x64](https://www.python.org/downloads/windows/) and double-click `windows_run.bat`. |
+| Linux or WSLg | Install [Python 3.12 with venv](docs/setup.md#linux) and run `bash linux_run.sh`. |
 
-**Готовая сборка Windows** запускается через `NonLocGUI.exe` после распаковки всего комплекта. Python и WSL не нужны.
+**Already have a [portable Windows build](docs/setup.md#portable)?** Extract the whole archive and open `NonLocGUI.exe`. No Python installation or WSL is required.
 
-## Первый расчёт
+To switch from Russian to English, dismiss the welcome screen and choose **Settings → Language → English** (second menu, first submenu).
 
-1. Если решатель ещё не выбран, откройте **Расчёт → Солвер → Обзор…**. Укажите [файл NonLocFEM](docs/start.md#solver) для вашей системы — `NonLocFEM.exe` в Windows или `NonLocFEM` в Linux и WSLg.
-2. Выберите **Примеры → 1D Многослойное покрытие → Посчитать**. В разделе **Результаты** откройте график температуры или теплового потока.
+## Run your first example
 
-Без решателя можно подготовить задачу и просмотреть сохранённые результаты.
+1. Under **Run → Solver → Browse…**, select the [NonLocFEM executable](docs/start.md#solver) if needed. Use `NonLocFEM.exe` on Windows or `NonLocFEM` on Linux and WSLg.
+2. Select **Examples → 1D Multilayer coating → Calculate**. Open **Results** to plot temperature or heat flux.
 
-[Документация](docs/start.md) · [Если не запускается](docs/troubleshooting.md)
+You can set up projects and view saved results without a solver.
+
+[Getting started](docs/start.md) · [Troubleshooting](docs/troubleshooting.md)

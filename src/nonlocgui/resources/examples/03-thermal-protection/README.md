@@ -1,9 +1,16 @@
-# Двухслойная теплозащита
+# Two-layer thermal protection coating
 
-Стационарная двумерная теплопроводность в пластине шириной 120 мм. Снаружи расположен слой пиролитического графита толщиной 0,3 мм, под ним — 10 мм кварцевой теплоизоляции ТЗМК-10. Слои имеют общий ряд узлов, что соответствует идеальному тепловому контакту.
+This example models steady-state heat conduction in a 120 mm wide plate. The outer layer is 0.3 mm of pyrolytic graphite over 10 mm of TZMK-10 quartz insulation. The layers share a row of nodes at the interface, which represents perfect thermal contact.
 
-- Для графита заданы $k_x=300$ вдоль покрытия и $k_y=3{,}5$ Вт/(м·К) по толщине. Отношение около 86. [Данные производителя Momentive Technologies](https://www.momentivetech.com/products/ceramics/ceramic-coatings/pyrolytic-graphite-coatings)
-- Для ТЗМК-10 взято $k=0{,}05$ Вт/(м·К), табличное значение при 20 °C и 1 бар. В учебной модели оно постоянно и одинаково в обоих направлениях. [А. В. Моржухина, МАИ, 2014, таблицы 2.1–2.2](https://mai.ru/upload/iblock/01f/01f6185c7dc5aab3428e42e460d36e27.pdf#page=30)
-- На наружную поверхность падает поток $q_{\rm in}(x)=1000+3500\exp[-2500(x-0{,}06)^2]$ Вт/м², где $x$ в метрах. С этой же поверхности уходит собственное излучение $\varepsilon\sigma T^4$ с заданной в примере $\varepsilon=0{,}8$. Обратная сторона поддерживается при 293,15 К. Торцы теплоизолированы.
+## Materials
 
-Сетка состоит из 1472 четырёхугольников. По толщине графита расположены три ряда элементов, по толщине изоляции — двадцать. В расчёте температура наружной поверхности составляет 413,99–426,07 К, максимум приходится на центр зоны нагрева. При удвоении числа элементов по каждому направлению наибольшее расхождение температуры в общих узлах составило около 0,004 К.
+- **Pyrolytic graphite** has a thermal conductivity of $k_x = 300$ W/(m·K) along the coating and $k_y = 3.5$ W/(m·K) through its thickness. The ratio is about 86. [Momentive Technologies material data](https://www.momentivetech.com/products/ceramics/ceramic-coatings/pyrolytic-graphite-coatings)
+- **TZMK-10** has a tabulated thermal conductivity of $k = 0.05$ W/(m·K) at 20 °C and 1 bar. The model uses this constant value in both directions. [A. V. Morzhukhina, Moscow Aviation Institute, 2014, Tables 2.1–2.2 (in Russian)](https://mai.ru/upload/iblock/01f/01f6185c7dc5aab3428e42e460d36e27.pdf#page=30)
+
+## Boundary conditions
+
+The outer surface receives a heat flux of $q_{\mathrm{in}}(x) = 1000 + 3500\exp[-2500(x - 0.06)^2]$ W/m², where $x$ is in meters. The same surface emits thermal radiation at a rate of $\varepsilon\sigma T^4$ per unit area with $\varepsilon = 0.8$. This term makes the problem nonlinear. The back surface stays at 293.15 K and the side edges are insulated.
+
+## Mesh and results
+
+The mesh contains 1,472 quadrilaterals, with three rows of elements through the graphite and twenty through the insulation. The outer surface temperature ranges from 413.99 to 426.07 K and peaks at the center of the heated area. Doubling the number of elements in each direction changed the temperature at shared nodes by at most about 0.004 K.

@@ -1,8 +1,8 @@
-# Сборка Windows x64
+# Build a portable Windows x64 release
 
-Запустите PowerShell в корне исходников. Используйте отдельное окружение с Windows Python 3.12 x64, даже если вызываете PowerShell из WSL. Это поможет избежать лишних библиотек в комплекте. Исходники решателя не нужны.
+Open PowerShell in the repository root. Use a clean virtual environment with Windows Python 3.12 x64, even if you start PowerShell from WSL. This keeps unrelated libraries out of the bundle. You do not need the solver source code.
 
-## Подготовка
+## Prepare the build
 
 ```powershell
 py -3.12 -m venv .venv
@@ -14,33 +14,33 @@ $env:NONLOCFEM_SOLVER = "D:\Solvers\NonLocFEM.exe"
 & $python -m build
 ```
 
-Подставьте свой путь к NonLocFEM. Если решателя нет, пропустите строку с `NONLOCFEM_SOLVER`. В этом случае [тесты с расчётами](development.md#tests) пропускаются. В `dist` появятся wheel и архив исходников.
+Replace the example solver path with your own. If you have no solver, omit the `NONLOCFEM_SOLVER` line. The [solver tests](development.md#tests) will be skipped. The build creates a wheel and a source archive in `dist`.
 
-## Создание ZIP
+## Create the ZIP files
 
-Выберите один вариант. Для повторной сборки укажите новую или пустую папку через `-Output`. По умолчанию используется `dist\windows`.
+Choose one command below. The default output directory is `dist\windows`. For repeat builds, use `-Output` to select a new or empty directory.
 
-**Только интерфейс**
+**GUI only**
 
 ```powershell
 .\tools\package_windows_gui.ps1 -Python $python
 ```
 
-**Интерфейс и дополнительный архив с решателем**
+**GUI and a second ZIP including the solver**
 
 ```powershell
 .\tools\package_windows_gui.ps1 -Python $python -Output .\dist\release -Solver $env:NONLOCFEM_SOLVER
 ```
 
-Если решателю требуются DLL, передайте пути к ним через `-SolverDlls`. Решатель и его библиотеки попадут только в архив `with-solver`. Базовая папка и ZIP включают Python, Qt WebEngine, Gmsh, справку, документацию, примеры, базу материалов и лицензии. Распространяйте [комплект целиком](setup.md#portable).
+If NonLocFEM needs DLLs, pass their paths with `-SolverDlls`. Only the `with-solver` ZIP includes the solver and its DLLs. The base folder and ZIP contain Python, Qt WebEngine, Gmsh, help, documentation, examples, the materials database and licenses. Distribute the [entire bundle](setup.md#portable).
 
-## Проверка выпуска
+## Verify the release
 
-1. Установите wheel в чистое окружение и из другой папки выполните `python -m nonlocgui --version` и `python -m nonlocgui`.
-2. Распакуйте ZIP в папку с пробелами и кириллицей. Проверьте запуск через `NonLocGUI.exe` и `windows_run.bat`. Без решателя должны открываться справка, примеры, база материалов и редактор сетки.
-3. [Подключите решатель](start.md#solver) и выполните три примера. В 1D проверьте температуру и поток. В Т-образной области проверьте напряжения, перемещения и приращение температуры от 0 до 120 К. Для теплозащитного покрытия максимум температуры составляет около 426,07 К.
-4. Откройте сохранённую папку через **Файл** и проверьте журнал и результаты.
+1. Install the wheel in a clean environment. From a different folder, run `python -m nonlocgui --version` and `python -m nonlocgui`.
+2. Extract the ZIP to a path containing spaces and Cyrillic characters. Start the GUI with both `NonLocGUI.exe` and `windows_run.bat`. Help, examples, the material library and the mesh editor should work without a solver.
+3. [Connect the solver](start.md#solver) and run all three examples. Check temperature and heat flux in 1D. For the T-shaped domain, check stresses, displacements and a temperature rise of 0 to 120 K. The thermal protection example should reach about 426.07 K.
+4. Choose **File → Open run folder…** and check the saved results and solver log.
 
-При изменении форматов NonLocFEM обновите [протокол](solver.md), справку, JSON и сетки в `src/nonlocgui/resources`. Сохраните относительные пути и проверьте установленный пакет.
+If NonLocFEM changes its file formats, update the [solver interface documentation](solver.md) and the affected help pages, JSON files and meshes in `src/nonlocgui/resources`. Keep relative paths intact and test the installed package.
 
-До публикации проверьте [условия распространения компонентов](../THIRD_PARTY.md), включая предоставление исходников Gmsh и Qt, права на перенесённые материалы и выбранную сборку NonLocFEM. Личные настройки, материалы пользователя, результаты, EXE и `dist` остаются вне Git.
+Before publishing, review the [third-party notices](../THIRD_PARTY.md), including source distribution for Gmsh and Qt, rights to imported materials and the terms for your NonLocFEM build. Keep personal settings, user materials, results, executables and `dist` out of Git.

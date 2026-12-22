@@ -1,80 +1,80 @@
-# Работа с NonLocFEM
+# Using NonLocFEM with NonLocGUI
 
-[Выбор решателя в окне](start.md#solver) · [Проверка на примере](start.md#example) · [Ошибки запуска](troubleshooting.md)
+[Select a solver in the GUI](start.md#solver) · [Run an example](start.md#example) · [Troubleshooting](troubleshooting.md)
 
 <a id="cli"></a>
 
-## Путь к решателю из терминала
+## Set the solver path from a terminal
 
-Для одного сеанса передайте `--solver`. Замените примеры путей своими. Последним аргументом можно указать JSON или папку расчёта. Проект откроется без автоматического запуска.
+Use `--solver` to select an executable for one session. Replace the sample paths with yours. You can also pass a JSON file or a run folder as the last argument to open a project without starting a calculation.
 
-**Windows, PowerShell**
+**Windows PowerShell**
 
 ```powershell
 .\windows_run.bat --solver "..\nonlocal\windows-build\NonLocFEM\NonLocFEM.exe"
 ```
 
-**Linux и WSLg**
+**Linux and WSLg**
 
 ```bash
 bash linux_run.sh --solver "../nonlocal/build/NonLocFEM/NonLocFEM" "./src/nonlocgui/resources/examples/01-multilayer/config.json"
 ```
 
-Для нескольких запусков в одном терминале используйте `NONLOCFEM_SOLVER`.
+Set `NONLOCFEM_SOLVER` to reuse a solver across launches from the same terminal.
 
-| Терминал | Задать путь | Сбросить |
+| Shell | Set the path | Clear the path |
 |---|---|---|
 | PowerShell | `$env:NONLOCFEM_SOLVER = "D:\Solvers\NonLocFEM.exe"` | `Remove-Item Env:NONLOCFEM_SOLVER` |
 | Bash | `export NONLOCFEM_SOLVER="$HOME/repos/nonlocal/build/NonLocFEM/NonLocFEM"` | `unset NONLOCFEM_SOLVER` |
 
-При старте GUI проверяет по порядку `--solver`, `NONLOCFEM_SOLVER`, сохранённый путь, файл рядом с готовым `NonLocGUI.exe` и каталоги `PATH`. Неверный путь из аргумента или переменной остаётся видимым в поле **Солвер**. Исправьте его или уберите явно заданный путь.
+At startup, NonLocGUI checks `--solver`, `NONLOCFEM_SOLVER`, the saved path, the folder containing the packaged `NonLocGUI.exe`, and finally `PATH`, in that order. An invalid command-line or environment override stays visible in the **Solver** field. Correct the path or clear the override to resume automatic detection.
 
-## Файлы запуска
+## Run files
 
-Интерфейс создаёт новую папку с датой и временем для каждого запуска. Одиночный расчёт получает каталог `0001`. В серии каждый вариант хранится отдельно.
+NonLocGUI creates a timestamped folder for each run. A single calculation uses `0001`. A parameter study adds a numbered folder for each subsequent case.
 
 ```text
 run/
-├── mesh.su2           # общая сетка 2D
-├── mesh.labels.json   # отображаемые имена областей и границ
+├── mesh.su2           # shared 2D mesh
+├── mesh.labels.json   # region and boundary names
 ├── 0001/
 │   ├── config.json
-│   ├── run.json       # название варианта и признак серии
+│   ├── run.json       # case label and study flag
 │   ├── solver.log
-│   ├── solution.csv
-│   └── solution.vtk   # поле 2D
+│   ├── solution.csv   # 1D results
+│   └── solution.vtk   # 2D results
 └── 0002/…
 ```
 
-Из каталога варианта GUI запускает отдельный процесс `NonLocFEM config.json`. Для 1D сегменты заданы в JSON. В 2D используется `../mesh.su2`. При импорте MSH интерфейс преобразует сетку в SU2.
+The GUI runs `NonLocFEM config.json` as a separate process in each case folder. The JSON defines the segments for 1D cases. For 2D cases, it references `../mesh.su2`. NonLocGUI converts imported MSH meshes to SU2.
 
-GUI задаёт `save.folder = "."` и имя результата `solution`. Если переменная `OMP_NUM_THREADS` не задана, GUI задаёт для неё значение `4`. Вывод и ошибки попадают в `solver.log`. Для успешного запуска нужны код возврата 0 и ожидаемые файлы. Ошибки чтения полей отображаются в постпроцессоре.
+The GUI sets `save.folder` to `"."` and uses `solution` as the output name. It sets `OMP_NUM_THREADS` to `4` if the variable is unset. NonLocGUI records the solver’s standard output and errors in `solver.log`. A successful run requires exit code 0 and the expected output files. The postprocessor reports errors when reading fields.
 
 <a id="fields"></a>
 
-## Результаты
+## Result files
 
-| Режим | 1D | 2D |
+| Analysis | 1D | 2D |
 |---|---|---|
-| Стационарный | `solution.csv` | `solution.vtk` |
-| Нестационарный | `0solution.csv`, `1solution.csv`, … | `0_solution.vtk`, `1_solution.vtk`, … |
-| Гармонический | `solution_0.csv`, `solution_1.csv`, … | Не поддерживается |
+| Stationary | `solution.csv` | `solution.vtk` |
+| Transient | `0solution.csv`, `1solution.csv`, … | `0_solution.vtk`, `1_solution.vtk`, … |
+| Harmonic | `solution_0.csv`, `solution_1.csv`, … | Unsupported |
 
-В пользовательских проектах вместо `solution` допустимо имя из `save.csv` или `save.vtk`. CSV содержит заголовок, координату `x` и столбцы полей. Для 2D читается legacy ASCII VTK `UNSTRUCTURED_GRID` с `POINT_DATA`, скалярами, векторами и тензорами. Файлы `run.json` и `*.labels.json` нужны только для восстановления отображаемых имён и серий.
+When opening an existing project, the reader uses the name in `save.csv` or `save.vtk` if it differs from `solution`. A CSV file needs a header, an `x` coordinate column and field columns. The 2D reader accepts legacy ASCII VTK `UNSTRUCTURED_GRID` files with `POINT_DATA` containing scalars, vectors or tensors. NonLocGUI uses `run.json` and `*.labels.json` to restore study information and display names.
 
-## Совместимость
+## Compatibility
 
-Параметры постановки описаны в [справке по JSON](https://github.com/UncleRais/NonLocGUI/blob/main/src/nonlocgui/resources/documents/config/config_structure.md) и в меню **Справка → Запуск решателя без GUI → Конфигурация JSON**. Числовой версии протокола нет. Интерфейс не требует от решателя поддержки `--version`. Старые сборки могут отклонять `emissivity > 1`. В механике 1D используется `youngs_modulus`, в 2D — `young_modulus`.
+See the [JSON reference in Russian](https://github.com/UncleRais/NonLocGUI/blob/main/src/nonlocgui/resources/documents/config/config_structure.md) or **Help → Running the solver without the GUI → JSON configuration** for input fields. The file format has no version number, and the solver does not need to support `--version`. Older builds may reject `emissivity > 1`. In mechanics, use `youngs_modulus` in 1D and `young_modulus` in 2D.
 
-При замене сборки проверьте её [интеграционными тестами](development.md#tests). Они охватывают основные сценарии. Пользовательские законы и параметры стоит проверить отдельно.
+Run the [integration tests](development.md#tests) when switching solver builds. They cover common cases. Check custom material laws and parameters separately.
 
 <a id="materials"></a>
 
-## Личные материалы
+## Personal materials
 
-| Система | Путь в профиле пользователя |
+| Platform | File in the user profile |
 |---|---|
 | Windows | `%APPDATA%\NonLocFEM\NonLocFEM GUI\personal_materials.json` |
-| Linux и WSLg | `~/.local/share/NonLocFEM/NonLocFEM GUI/personal_materials.json` |
+| Linux and WSLg | `~/.local/share/NonLocFEM/NonLocFEM GUI/personal_materials.json` |
 
-Если задан `XDG_DATA_HOME`, он заменяет `~/.local/share`. Эта база общая с прежней версией GUI. Настройки NonLocGUI, в том числе путь к решателю, сохраняются отдельно.
+If set, `XDG_DATA_HOME` replaces `~/.local/share`. NonLocGUI shares this library with the previous GUI and stores its own settings, including the solver path, separately.

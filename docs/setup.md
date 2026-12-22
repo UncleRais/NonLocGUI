@@ -1,40 +1,40 @@
-# Установка NonLocGUI
+# Install NonLocGUI
 
-[Комплект Windows](#portable) · [Исходники](#source) · [Windows](#windows) · [Linux и WSLg](#linux)
+[Portable Windows build](#portable) · [Get the source](#source) · [Windows](#windows) · [Linux and WSLg](#linux)
 
 <a id="portable"></a>
 
-## Готовый комплект Windows x64
+## Portable Windows x64 build
 
-Распакуйте ZIP в отдельную папку, например `C:\Apps\NonLocGUI`. Откройте `NonLocGUI.exe` или `windows_run.bat`. Python и WSL для этой сборки не нужны.
+Extract the entire ZIP into its own folder, such as `C:\Apps\NonLocGUI`. Open `NonLocGUI.exe` or `windows_run.bat`. You do not need to install Python or WSL.
 
-| Архив | Что входит |
+| Archive | Contents |
 |---|---|
-| `NonLocGUI-<версия>-windows-x64-with-solver.zip` | Интерфейс и решатель |
-| `NonLocGUI-<версия>-windows-x64.zip` | Интерфейс. [Выберите свой решатель](start.md#solver) |
+| `NonLocGUI-<version>-windows-x64-with-solver.zip` | NonLocGUI and NonLocFEM |
+| `NonLocGUI-<version>-windows-x64.zip` | NonLocGUI only. [Select your own solver](start.md#solver). |
 
-Для переноса скопируйте весь комплект, включая `_internal`. [Результаты](start.md#results) и [личные материалы](solver.md#materials) хранятся отдельно.
+To move the application, copy the whole folder, including `_internal`. NonLocGUI stores [results](start.md#results) and [personal materials](solver.md#materials) separately.
 
 <a id="source"></a>
 
-## Исходники с GitHub
+## Get the source code
 
-На [странице проекта](https://github.com/UncleRais/NonLocGUI) выберите **Code → Download ZIP** и распакуйте архив в доступную для записи папку. Если установлен Git, можно сразу клонировать проект.
+On the [project page](https://github.com/UncleRais/NonLocGUI), choose **Code → Download ZIP** and extract the archive to a writable folder. If you have Git, you can clone the repository instead.
 
 ```bash
 git clone https://github.com/UncleRais/NonLocGUI.git
 cd NonLocGUI
 ```
 
-Запускайте команды из папки с `pyproject.toml`. Скрипты используют Python 3.12 или новее. Для первой установки рекомендуется 3.12. Дождитесь загрузки пакетов, она может занять несколько минут. В дальнейшем с теми же зависимостями можно работать без интернета.
+Run the commands below from the folder containing `pyproject.toml`. The launchers look for Python 3.12 or later. We recommend 3.12 for a first installation. The initial download may take a few minutes. You can work offline as long as the required dependencies stay installed.
 
 <a id="windows"></a>
 
-## Windows из исходников
+## Run from source on Windows
 
-Установите [Python 3.12 x64](https://www.python.org/downloads/windows/). При установке выберите Python Launcher (`py`) или добавьте Python в `PATH`. Дважды щёлкните `windows_run.bat`. WSL не требуется.
+Install [Python 3.12 x64](https://www.python.org/downloads/windows/). Include the Python launcher (`py`) or add Python to `PATH`. Double-click `windows_run.bat`. Windows runs the GUI directly without WSL.
 
-Для запуска с выводом сообщений откройте PowerShell в папке проекта.
+To see startup messages, open PowerShell in the project folder and run these commands.
 
 ```powershell
 .\windows_run.bat --version
@@ -43,42 +43,42 @@ cd NonLocGUI
 
 <a id="linux"></a>
 
-## Linux и WSLg
+## Run on Linux or WSLg
 
-Понадобятся Python 3.12 с поддержкой `venv` и графический сеанс. В WSL проверьте [поддержку графических приложений](https://learn.microsoft.com/windows/wsl/tutorials/gui-apps). Папке `C:\repos\NonLocGUI` в WSL соответствует `/mnt/c/repos/NonLocGUI`.
+You need Python 3.12 with `venv` and a graphical session. For WSL, check that [Linux GUI apps are supported](https://learn.microsoft.com/windows/wsl/tutorials/gui-apps). The Windows folder `C:\repos\NonLocGUI` appears as `/mnt/c/repos/NonLocGUI` in WSL.
 
-**Ubuntu 24.04.** Установите недостающие [пакеты Python](https://packages.ubuntu.com/noble/python3-venv) и библиотеки.
+**Ubuntu 24.04** users can install the required [Python packages](https://packages.ubuntu.com/noble/python3-venv) and system libraries with the following commands.
 
 ```bash
 sudo apt update
 sudo apt install python3.12 python3.12-venv libglu1-mesa libasound2t64 libegl1 libnss3 libxcb-cursor0 libxkbcommon-x11-0
 ```
 
-**Ubuntu 22.04.** Пакет ALSA называется `libasound2`. Используйте отдельный Python 3.12 с `venv` или существующее окружение `~/.venvs/nonlocfem-gui`. Заменять системный Python не требуется.
+On **Ubuntu 22.04**, the ALSA package is called `libasound2`. Use a separate Python 3.12 installation with `venv` or an existing environment at `~/.venvs/nonlocfem-gui`. You can keep the system Python unchanged.
 
-Запустите приложение из каталога проекта.
+Start NonLocGUI from the project folder.
 
 ```bash
 bash linux_run.sh
 ```
 
-Для запуска щелчком разрешите выполнение в свойствах файла или выполните `chmod +x linux_run.sh run.sh`. Затем выберите **Запустить как программу**. В терминале также доступны `./linux_run.sh` и прежняя команда `./run.sh`.
+A Git clone also supports `./linux_run.sh` and the original `./run.sh` command. If extracting a ZIP removed the executable permissions, run `chmod +x linux_run.sh run.sh` or allow execution in the file properties. In a file manager, choose **Run as a Program** if available.
 
 <a id="environment"></a>
 
-## Какой Python используется
+## How the launcher selects Python
 
-Скрипт выбирает первый подходящий интерпретатор. Если версии библиотек отличаются от указанных в `pyproject.toml`, он установит их в отдельное окружение проекта.
+The launcher picks the first compatible Python interpreter. If the installed packages do not match the versions in `pyproject.toml`, the launcher installs the dependencies in a dedicated project environment.
 
-| Система | Порядок поиска | Куда устанавливаются библиотеки |
+| Platform | Search order | Installation folder |
 |---|---|---|
-| Windows | `.venv-win`, `.venv`, активное окружение, `py`, `python` | `.venv-win` |
-| Linux и WSLg | `.venv-linux`, `.venv-wsl`, `.venv`, `~/.venvs/nonlocgui`, `~/.venvs/nonlocfem-gui`, активное окружение, `python3.12`, `python3` | `.venv-linux` |
+| Windows | `.venv-win`, `.venv`, active environment, `py`, `python` | `.venv-win` |
+| Linux and WSLg | `.venv-linux`, `.venv-wsl`, `.venv`, `~/.venvs/nonlocgui`, `~/.venvs/nonlocfem-gui`, active environment, `python3.12`, `python3` | `.venv-linux` |
 
-В WSLg скрипт выбирает Wayland, если он доступен и `QT_QPA_PLATFORM` не задан. Чтобы создать ярлык, передайте путь к Python с установленным пакетом `nonlocgui`. Ярлык запомнит полный путь к интерпретатору.
+On WSLg, the launcher selects Wayland when available unless you have set `QT_QPA_PLATFORM`. To create a desktop shortcut, pass the path to a Python interpreter with `nonlocgui` installed. The shortcut stores the full interpreter path.
 
 ```bash
 bash tools/install_wsl_desktop.sh .venv-linux/bin/python
 ```
 
-[Подключить NonLocFEM и запустить пример](start.md#solver) · [Устранить ошибку](troubleshooting.md)
+[Connect NonLocFEM and run an example](start.md#solver) · [Troubleshooting](troubleshooting.md)

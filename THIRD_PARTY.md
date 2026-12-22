@@ -1,19 +1,19 @@
-# Источники и лицензии
+# Sources and third-party notices
 
-[MIT](LICENSE) применяется к собственному коду NonLocGUI. Она не меняет условия использования сторонних компонентов, документации, данных или подключаемого исполняемого файла. В исходный пакет не включён бинарник решателя.
+The [MIT license](LICENSE) covers original NonLocGUI code. It does not change the terms for third-party components, documentation, data or the external solver. The source distribution does not include a solver executable.
 
-## Происхождение
+## Project origins
 
-- Самостоятельный проект выделен из рабочего дерева [NonLocFEM](https://github.com/VIXER13/nonlocal) и каталога NonLocCFG. Основа рабочего дерева — `07a6185576bc9b19e064f701c9402699a266fe95`, с локальными дополнениями GUI и исправлениями. Указанный коммит сам по себе не содержит весь интерфейс.
-- Справка по солверу, теория, примеры JSON, сетки и справочная база материалов перенесены из исходного проекта. В локальной копии исправлены пути и устаревшие имена полей. Общая лицензия исходного дерева не была указана. Эти материалы сохраняют права их авторов и не перелицензируются этим файлом.
-- Источники свойств пирографита и ТЗМК-10 приведены в [описании примера](src/nonlocgui/resources/examples/03-thermal-protection/README.md).
+- NonLocGUI started as part of the [NonLocFEM](https://github.com/VIXER13/nonlocal) working tree and its NonLocCFG directory. That tree was based on commit `07a6185576bc9b19e064f701c9402699a266fe95`, with additional local GUI features and fixes. The commit alone does not contain the full interface.
+- The solver documentation, theory notes, JSON examples, meshes and reference materials database came from the original project. This copy updates paths and obsolete field names. The original source tree did not specify a project-wide license. The authors retain their rights to these materials. This notice does not relicense them.
+- The [thermal protection example](https://github.com/UncleRais/NonLocGUI/blob/main/src/nonlocgui/resources/examples/03-thermal-protection/README.md) lists the sources for the properties of pyrolytic graphite and TZMK-10.
 
-## Зависимости и ресурсы
+## Dependencies and assets
 
-- [Gmsh](https://gmsh.info/#Licensing) 4.15.2, GPL версии 2 или более поздней с исключением для перечисленных в лицензии библиотек. Для построения сеток и чтения MSH приложение вызывает Python API Gmsh. При распространении комплекта с Gmsh необходимо учитывать условия GPL, включая предоставление соответствующего исходного кода. MIT для собственного кода этого требования не отменяет. [Исходники Gmsh](https://gmsh.info/src/).
-- [Qt for Python и PySide6](https://doc.qt.io/qtforpython-6/licenses.html), включая Qt WebEngine и Shiboken. Условия модулей и включённых компонентов Qt и Chromium сохраняются. В комплекте доступны тексты [LGPL 3](src/nonlocgui/resources/assets/licenses/LGPL-3.txt) и [GPL 3](src/nonlocgui/resources/assets/licenses/GPL-3.txt). [Лицензии Qt](https://doc.qt.io/qt-6/licenses-used-in-qt.html), [исходники Qt](https://download.qt.io/official_releases/qt/).
-- [STIX Two Math](src/nonlocgui/resources/assets/licenses/STIXTwoMath-OFL.txt), SIL Open Font License 1.1.
-- [latex2mathml](src/nonlocgui/resources/assets/licenses/latex2mathml.txt), MIT. При отображении справки также используются markdown-it-py, mdit-py-plugins, mdurl и Pygments.
-- Windows-комплект использует Python и загрузчик PyInstaller. Скрипт упаковки добавляет уведомления из установленного окружения. Перед внешним распространением сборки учитывайте условия конкретных включённых библиотек и способ предоставления их исходников.
+- [Gmsh](https://gmsh.info/#Licensing) 4.15.2 uses GPL version 2 or later, with an exception for the libraries listed in its license. NonLocGUI uses the Gmsh Python API to generate meshes and read MSH files. If you distribute a bundle containing Gmsh, follow the GPL terms, including the requirements for providing the corresponding source code. The MIT license for the original NonLocGUI code does not waive these requirements. See the [Gmsh source archive](https://gmsh.info/src/).
+- [Qt for Python and PySide6](https://doc.qt.io/qtforpython-6/licenses.html) include Qt WebEngine and Shiboken. The licenses of the individual modules and bundled Qt and Chromium components still apply. The distribution includes the texts of [LGPL 3](https://github.com/UncleRais/NonLocGUI/blob/main/src/nonlocgui/resources/assets/licenses/LGPL-3.txt) and [GPL 3](https://github.com/UncleRais/NonLocGUI/blob/main/src/nonlocgui/resources/assets/licenses/GPL-3.txt). See the [Qt license notices](https://doc.qt.io/qt-6/licenses-used-in-qt.html) and [Qt source archives](https://download.qt.io/official_releases/qt/).
+- [STIX Two Math](https://github.com/UncleRais/NonLocGUI/blob/main/src/nonlocgui/resources/assets/licenses/STIXTwoMath-OFL.txt) uses the SIL Open Font License 1.1.
+- [latex2mathml](https://github.com/UncleRais/NonLocGUI/blob/main/src/nonlocgui/resources/assets/licenses/latex2mathml.txt) uses the MIT license. The help viewer also uses markdown-it-py, mdit-py-plugins, mdurl and Pygments.
+- The Windows bundle uses Python and the PyInstaller bootloader. The packaging script copies license notices from the build environment into the `licenses` folder. Before redistributing a build, check the terms of each included library and how you will provide its source code.
 
-Подключённый NonLocFEM запускается отдельным процессом и имеет собственные условия распространения. Указание пути к нему в приложении не добавляет его в репозиторий.
+NonLocFEM runs as a separate process under its own distribution terms. Selecting its path in the application does not add the executable to this repository.

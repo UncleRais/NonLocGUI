@@ -1,10 +1,10 @@
-# NonLocGUI для разработчиков
+# Developing NonLocGUI
 
-Команды выполняются из корня исходников в активном окружении Python 3.12. Для работы библиотеки не нужны NonLocCFG, CMake и компилятор. Готовый NonLocFEM понадобится для вычислений.
+Run these commands from the repository root in an active Python 3.12 environment. You can use the library without NonLocCFG, CMake or a compiler. To run calculations, you need a NonLocFEM executable.
 
-## Расчёт из Python
+## Run a calculation from Python
 
-Установите библиотеку командой `python -m pip install .`. Укажите [путь к решателю](solver.md#cli) в `NONLOCFEM_SOLVER` или передайте его вторым аргументом `run_solver`. Пример копирует постановку во временный каталог, выполняет расчёт и выводит папку с результатами и максимальную температуру.
+Install the library with `python -m pip install .`. Set [the solver path](solver.md#cli) in `NONLOCFEM_SOLVER` or pass it as the second argument to `run_solver`. This example copies the multilayer coating project to a temporary folder, runs the solver, and prints the case folder and peak temperature.
 
 ```python
 from pathlib import Path
@@ -24,13 +24,15 @@ result = read_result(frame.path)
 print(case, max(result.fields["temperature"]))
 ```
 
-`run_solver(path, solver=None, timeout=None)` запускает решатель в папке JSON с исходными настройками `save`. Папки серии не создаются. Путь из настроек Qt не используется. Журнал доступен в `CompletedProcess.stdout`, при ошибке процесса — в `subprocess.CalledProcessError.stdout`.
+The expected peak temperature is 373.15 K.
 
-Модули данных можно импортировать без создания `QApplication`. Из `nonlocgui` доступны `new_config`, `build_config`, `validate_config`, `build_study`, `Shape`, `generate_mesh`, `load_mesh`, `save_su2` и `MaterialCatalog.default()`.
+`run_solver(config, solver=None, timeout=None)` runs the solver in the folder containing the JSON file and respects its `save` settings. It skips the GUI's study folder layout and saved Qt preferences. Read the log from `CompletedProcess.stdout` on success or `subprocess.CalledProcessError.stdout` if the solver exits with an error.
+
+You can import the data modules without creating a `QApplication`. The `nonlocgui` package exposes `new_config`, `build_config`, `validate_config`, `build_study`, `Shape`, `generate_mesh`, `load_mesh`, `save_su2` and `MaterialCatalog.default()`.
 
 <a id="tests"></a>
 
-## Тесты и сборка пакета
+## Run tests and build the package
 
 ```bash
 python -m pip install -e ".[dev]"
@@ -38,22 +40,22 @@ python -m pytest -q
 python -m build
 ```
 
-В `dist` появятся wheel и архив исходников. Для проверки установленного пакета выполните `python -m nonlocgui --version` из другой папки. Команда `python -m nonlocgui` открывает интерфейс.
+The build places a wheel and a source archive in `dist`. To check the installed package, run `python -m nonlocgui --version` from another directory. Use `python -m nonlocgui` to open the GUI.
 
-Без `NONLOCFEM_SOLVER` тесты с реальными расчётами пропускаются. Для проверки новой сборки задайте переменную и выполните `python -m pytest -q -m solver`. Тесты используют временные копии проектов. Три демонстрационные задачи решаются целиком, нестационарные примеры из справки — на двух шагах.
+Tests that run NonLocFEM are skipped unless you set `NONLOCFEM_SOLVER`. To check a solver build, set the variable and run `python -m pytest -q -m solver`. The tests use temporary copies of each project. They run all three demos in full and limit the transient examples from the solver documentation to two time steps.
 
-## Структура проекта
+## Source layout
 
-Каталоги внутри [src/nonlocgui](https://github.com/UncleRais/NonLocGUI/tree/main/src/nonlocgui) разделены по назначению.
+The package lives in [src/nonlocgui](https://github.com/UncleRais/NonLocGUI/tree/main/src/nonlocgui).
 
-| Каталог | Назначение |
+| Directory | Contents |
 |---|---|
-| `core` | Модель JSON, проверка, проекты, серии и каталог примеров |
-| `geometry` | Геометрия, булевы операции, Gmsh, SU2 и MSH |
-| `materials` | Справочный каталог и личные материалы |
-| `solver` | Поиск внешнего решателя, Python API и очередь Qt |
-| `postprocessing` | Чтение CSV и VTK, профили, кривые, карты полей |
-| `widgets` | Общие элементы интерфейса, темы, редакторы, справка |
-| `resources` | Встроенная документация, сетки, примеры, шрифт и база |
+| `core` | JSON model, validation, projects, parameter studies and example catalog |
+| `geometry` | Shapes, Boolean operations, Gmsh, SU2 and MSH |
+| `materials` | Reference catalog and personal materials |
+| `solver` | Executable discovery, Python API and Qt run queue |
+| `postprocessing` | CSV and VTK readers, profiles, plots and field maps |
+| `widgets` | Shared controls, themes, editors and help viewer |
+| `resources` | Built-in documentation, meshes, examples, math font and materials database |
 
-[Панели и формулы](https://github.com/UncleRais/NonLocGUI/blob/main/src/nonlocgui/resources/GUI.md) · [Примеры](https://github.com/UncleRais/NonLocGUI/tree/main/src/nonlocgui/resources/examples) · [Протокол обмена](solver.md) · [Сборка Windows](release.md)
+[User guide and formulas](https://github.com/UncleRais/NonLocGUI/blob/main/src/nonlocgui/resources/GUI.md#user-guide) · [Examples](https://github.com/UncleRais/NonLocGUI/tree/main/src/nonlocgui/resources/examples) · [Solver interface](solver.md) · [Windows packaging](release.md)
