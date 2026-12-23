@@ -6,7 +6,7 @@
 
 <a id="portable"></a>
 
-**[Portable Windows build](setup.md#portable)** — extract the entire ZIP and open `NonLocGUI.exe`. The `with-solver` archive includes NonLocFEM.
+**[Portable Windows build](setup.md#portable)** — extract the entire ZIP and open `NonLocGUI.exe`. You can prepare a project and inspect saved results before installing a solver.
 
 <a id="source"></a>
 
@@ -21,9 +21,12 @@ Click the button on the welcome screen. If the interface opens in Russian, selec
 
 ## Connect NonLocFEM
 
-To run a calculation, you need a NonLocFEM executable for your platform. Use an existing build or follow the [NonLocFEM build instructions](https://github.com/VIXER13/nonlocal/blob/master/README.md) (in Russian). You can also find them under **Help → Running the solver without the GUI → Building and running NonLocFEM**. On Linux, install the solver dependencies and run `make build` in the NonLocFEM source directory.
+The [NonLocFEM solver](https://github.com/VIXER13/nonlocal) is a separate project. The NonLocGUI release does not include it. Use an existing build for your platform or build it from the [solver source](https://github.com/VIXER13/nonlocal/blob/master/README.md) (instructions in Russian).
 
-Open **Run → Solver → Browse…** and select the executable. NonLocGUI saves the path. If you move the executable, select it again.
+- **Windows** requires a native `NonLocFEM.exe`. Keep any required DLLs with the executable. The upstream build instructions target Linux. A Linux binary built in WSL works with the Linux GUI only.
+- **Linux and WSLg** use the Linux executable. Install the solver dependencies and run `make build` in the NonLocFEM source directory. The instructions are also available under **Help → Running the solver without the GUI → Building and running NonLocFEM**.
+
+Open **Run → Solver → Browse…** and select the executable. NonLocGUI saves the path. If you move the executable, select it again. See [tested solver versions and known limitations](troubleshooting.md#compatibility).
 
 | Where NonLocGUI runs | Example solver path |
 |---|---|

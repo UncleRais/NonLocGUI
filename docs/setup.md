@@ -6,12 +6,9 @@
 
 ## Portable Windows x64 build
 
-Extract the entire ZIP into its own folder, such as `C:\Apps\NonLocGUI`. Open `NonLocGUI.exe` or `windows_run.bat`. You do not need to install Python or WSL.
-
-| Archive | Contents |
-|---|---|
-| `NonLocGUI-<version>-windows-x64-with-solver.zip` | NonLocGUI and NonLocFEM |
-| `NonLocGUI-<version>-windows-x64.zip` | NonLocGUI only. [Select your own solver](start.md#solver). |
+1. On the [Releases page](https://github.com/UncleRais/NonLocGUI/releases), look for `NonLocGUI-<version>-windows-x64.zip` under **Assets**. GitHub's **Source code (zip)** contains the source files only.
+2. Extract the entire ZIP into its own folder, such as `C:\Apps\NonLocGUI`. Open `NonLocGUI.exe` or `windows_run.bat`. You do not need to install Python or WSL.
+3. To run calculations, [build NonLocFEM](https://github.com/VIXER13/nonlocal) separately for Windows and [select your `NonLocFEM.exe`](start.md#solver). The portable ZIP contains the GUI only.
 
 To move the application, copy the whole folder, including `_internal`. NonLocGUI stores [results](start.md#results) and [personal materials](solver.md#materials) separately.
 

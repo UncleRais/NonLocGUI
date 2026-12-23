@@ -1,6 +1,6 @@
 # Sources and third-party notices
 
-The [MIT license](LICENSE) covers original NonLocGUI code. It does not change the terms for third-party components, documentation, data or the external solver. The source distribution does not include a solver executable.
+The [MIT license](LICENSE) covers original NonLocGUI code. It does not change the terms for third-party components, documentation, data or the external solver. The source distribution and the Windows release ZIP exclude the [NonLocFEM solver](https://github.com/VIXER13/nonlocal).
 
 ## Project origins
 
@@ -17,3 +17,15 @@ The [MIT license](LICENSE) covers original NonLocGUI code. It does not change th
 - The Windows bundle uses Python and the PyInstaller bootloader. The packaging script copies license notices from the build environment into the `licenses` folder. Before redistributing a build, check the terms of each included library and how you will provide its source code.
 
 NonLocFEM runs as a separate process under its own distribution terms. Selecting its path in the application does not add the executable to this repository.
+
+## Windows release sources
+
+The Windows x64 build of NonLocGUI 0.1.0 uses the following upstream sources. The ZIP includes the license texts in `licenses` and package metadata under `_internal`.
+
+| Component | Source |
+|---|---|
+| NonLocGUI | [Repository and build instructions](https://github.com/UncleRais/NonLocGUI/blob/main/docs/release.md). Select the release tag for the matching version. |
+| Gmsh 4.15.2 | [Gmsh 4.15.2 source archive](https://gmsh.info/src/gmsh-4.15.2-source.tgz) |
+| Qt 6.12.0 | [Qt source distribution](https://download.qt.io/archive/qt/6.12/6.12.0/single/) |
+| PySide6 and Shiboken 6.12.0 | [Qt for Python sources](https://download.qt.io/official_releases/QtForPython/pyside6/PySide6-6.12.0-src/) |
+| Qt WebEngine 6.140.0 (PySide6-WebEngine 6.12.0.140) | [WebEngine sources](https://download.qt.io/archive/qtwebengine/6.140/6.140.0/src/) and [component licenses](https://doc.qt.io/qtwebengine/qtwebengine-licensing.html) |

@@ -20,6 +20,19 @@ Open a terminal in the project folder so you can read any error messages. Run `.
 3. Choose a writable **Run directory** and try the [built-in example](start.md#example). The launcher's `--version` option only checks the GUI version.
 4. If the example fails, open **Solver log** or read `0001/solver.log`. If the solver succeeds but no plot appears, check the filenames against the [expected results](solver.md#fields).
 
+<a id="compatibility"></a>
+
+## Solver compatibility
+
+All three built-in examples passed with [NonLocFEM 1b5fc5f](https://github.com/VIXER13/nonlocal/tree/1b5fc5fa42dcacacbc922355f302cabe0a8c77b9) on Linux. That revision failed on two additional inputs from the configuration guide.
+
+| Input | Observed solver behavior |
+|---|---|
+| `thermal_nonstationary_1d.json` | The solver writes the time steps and then reports an unknown analysis type. |
+| `motion_2d.json` | The solver reports a missing `boundaries.Horizontal.kind` field for a mechanical boundary. |
+
+Both inputs passed with a separate Windows development build of NonLocFEM. If you encounter either error, check your solver revision before changing the project.
+
 ## Run NonLocFEM directly
 
 Copy the entire run folder to preserve relative mesh paths and protect the original results. In the copy, open a terminal in the `0001` folder containing `config.json`. A new run may overwrite results in that copy.

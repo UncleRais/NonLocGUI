@@ -16,23 +16,15 @@ $env:NONLOCFEM_SOLVER = "D:\Solvers\NonLocFEM.exe"
 
 Replace the example solver path with your own. If you have no solver, omit the `NONLOCFEM_SOLVER` line. The [solver tests](development.md#tests) will be skipped. The build creates a wheel and a source archive in `dist`.
 
-## Create the ZIP files
+## Create the Windows release ZIP
 
-Choose one command below. The default output directory is `dist\windows`. For repeat builds, use `-Output` to select a new or empty directory.
-
-**GUI only**
+Use the GUI-only build for GitHub Releases. The solver path above is for the tests. The packaging script uses `dist\windows` by default. For repeat builds, use `-Output` to select a new or empty directory.
 
 ```powershell
 .\tools\package_windows_gui.ps1 -Python $python
 ```
 
-**GUI and a second ZIP including the solver**
-
-```powershell
-.\tools\package_windows_gui.ps1 -Python $python -Output .\dist\release -Solver $env:NONLOCFEM_SOLVER
-```
-
-If NonLocFEM needs DLLs, pass their paths with `-SolverDlls`. Only the `with-solver` ZIP includes the solver and its DLLs. The base folder and ZIP contain Python, Qt WebEngine, Gmsh, help, documentation, examples, the materials database and licenses. Distribute the [entire bundle](setup.md#portable).
+The [portable ZIP](setup.md#portable) includes Python, Qt WebEngine, Gmsh, help, illustrated documentation, examples, the materials database and licenses. The script writes a matching `.zip.sha256` file next to the ZIP. Check that the archive contains no solver executable or personal files.
 
 ## Verify the release
 
@@ -43,4 +35,9 @@ If NonLocFEM needs DLLs, pass their paths with `-SolverDlls`. Only the `with-sol
 
 If NonLocFEM changes its file formats, update the [solver interface documentation](solver.md) and the affected help pages, JSON files and meshes in `src/nonlocgui/resources`. Keep relative paths intact and test the installed package.
 
-Before publishing, review the [third-party notices](../THIRD_PARTY.md), including source distribution for Gmsh and Qt, rights to imported materials and the terms for your NonLocFEM build. Keep personal settings, user materials, results, executables and `dist` out of Git.
+## Publish on GitHub
+
+1. Review the [third-party notices](../THIRD_PARTY.md) and make the corresponding sources available for the components you distribute. Keep personal settings, user materials, results, executables and `dist` out of Git.
+2. Create a draft under [Releases](https://github.com/UncleRais/NonLocGUI/releases) using tag `v<version>` on the tested commit. Use the version from `src/nonlocgui/__init__.py`.
+3. Attach `NonLocGUI-<version>-windows-x64.zip` and its SHA-256 checksum. Link to [NonLocFEM](https://github.com/VIXER13/nonlocal) and explain that users build the solver separately.
+4. Check the asset names, version and links before publishing.

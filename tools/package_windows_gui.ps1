@@ -75,6 +75,8 @@ $docs = (New-Item -ItemType Directory -Path (Join-Path $bundle "docs")).FullName
 foreach ($name in @("start.md", "setup.md", "troubleshooting.md", "solver.md", "development.md", "release.md")) {
     Copy-Item -LiteralPath (Join-Path $project "docs/$name") -Destination $docs
 }
+$images = (New-Item -ItemType Directory -Path (Join-Path $docs "images")).FullName
+Copy-Item -Path (Join-Path $project "docs/images/*.png") -Destination $images
 $licenses = (New-Item -ItemType Directory -Path (Join-Path $bundle "licenses")).FullName
 $prefix = & $pythonExe -c "import sys; print(sys.prefix)"
 $base = & $pythonExe -c "import sys; print(sys.base_prefix)"
@@ -89,8 +91,11 @@ Add-Type -AssemblyName System.IO.Compression.FileSystem
 $stem = Join-Path $outputPath "NonLocGUI-$version-windows-x64"
 $zip = "$stem.zip"
 [IO.Compression.ZipFile]::CreateFromDirectory($bundle, $zip, [IO.Compression.CompressionLevel]::Optimal, $true)
+$digest = (Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash.ToLowerInvariant()
+[IO.File]::WriteAllText("$zip.sha256", "$digest  $([IO.Path]::GetFileName($zip))`n", [Text.Encoding]::ASCII)
 Write-Output (Join-Path $bundle "NonLocGUI.exe")
 Write-Output $zip
+Write-Output "$zip.sha256"
 if ($Solver) {
     # Keep both the base directory and its ZIP independent of the optional solver.
     $combined = "$stem-with-solver.zip"
